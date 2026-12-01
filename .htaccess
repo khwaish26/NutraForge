@@ -1,0 +1,30 @@
+# NutraForge Apache Configuration
+
+# Set default directory index
+DirectoryIndex index.php index.html
+
+# Disable directory browsing
+Options -Indexes
+
+# Default character encoding
+AddDefaultCharset UTF-8
+
+# Enable URL rewriting
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Deny direct web access to configuration and database files
+    RewriteRule ^(config|database)/ - [F,L]
+</IfModule>
+
+# Block access to SQL, hidden, and environment files
+<FilesMatch "\.(sql|env|ini|log|bak)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
